@@ -30,3 +30,30 @@
     display: none !important;
   }
 }
+
+:root {
+  --app-bg: #F1FCF0; /* background */
+  --app-primary: #095E02; /* primary/dark green */
+  --app-accent: #819E00; /* accent green */
+  --app-white: #FFFFFF; /* white */
+  --app-dim: rgba(0,0,0,0.45);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-primary);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.mantine-Card-root {
+  background: var(--app-white);
+}
+
+/* Utility classes */
+.text-accent { color: var(--app-accent) !important; }
+.bg-primary { background: var(--app-primary) !important; color: var(--app-white) !important; }
+

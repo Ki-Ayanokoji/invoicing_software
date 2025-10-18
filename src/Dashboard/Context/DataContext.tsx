@@ -189,21 +189,8 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  // Dev-only seed
+  // Start with empty inventory; mock/product seed removed
   let initialInventory: InventoryItem[] = [];
-  if (import.meta.env.MODE !== "production") {
-    // dynamic import so bundlers can tree-shake for production
-    import("../mock-products.json")
-      .then((m) => {
-        const mock = (m as unknown as { default?: unknown }).default || m;
-        if (Array.isArray(mock)) {
-          initialInventory = mock as InventoryItem[];
-        }
-      })
-      .catch(() => {
-        /* ignore */
-      });
-  }
 
   const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
   const [sales, setSales] = useState<SaleRecord[]>([]);

@@ -128,9 +128,9 @@ export default function Dashboard() {
   return (
     <div>
       <Box mb="lg">
-        <Title order={1}>Welcome to Aluminium POS</Title>
+        <Title order={1}>Ultra Water Technologies</Title>
         <Text c="dimmed" size="md">
-          Manage your aluminium business with our comprehensive POS and
+          Manage your business with our comprehensive POS and
           inventory system.
         </Text>
       </Box>

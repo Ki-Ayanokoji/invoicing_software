@@ -16,7 +16,7 @@ import {
 // inline table used instead of PurchaseLineItemsTable
 import type { PurchaseLineItem } from "./types";
 import { formatCurrency, formatDate } from "../../../lib/format-utils";
-import { mockSuppliers, mockGRNs } from "../../../lib/mock-data";
+// mock data removed — use DataContext or empty defaults
 import { useEffect } from "react";
 import { useDataContext } from "../../Context/DataContext";
 import { Trash2 } from "lucide-react";
@@ -32,8 +32,8 @@ export type POFormPayload = {
   status?: string;
 };
 
-const suppliers = mockSuppliers;
-const grns = mockGRNs;
+const suppliers = [] as { id: string; name: string; city?: string; address?: string; gstNumber?: string; currentBalance?: number }[];
+const grns = [] as { grnNumber: string; supplierName?: string; supplierId?: string; items?: any[] }[];
 
 export function PurchaseOrderForm({
   onSubmit,
@@ -78,9 +78,10 @@ export function PurchaseOrderForm({
     if (!grnNumber) return;
     const g = grns.find((x) => x.grnNumber === grnNumber);
     if (!g) return;
-    setSupplierId(g.supplierId);
+    // ensure supplierId is always a string for the setter
+    setSupplierId(String(g.supplierId ?? ""));
     setItems(
-      g.items.map(
+      (g.items || []).map(
         (i: {
           productId: string;
           productName?: string;

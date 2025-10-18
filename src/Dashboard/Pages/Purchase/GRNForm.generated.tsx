@@ -11,7 +11,7 @@ import {
 import { PurchaseLineItemsTable } from "./line-items-table-purchase";
 import type { PurchaseLineItem } from "./types";
 import { formatCurrency, formatDate } from "../../../lib/format-utils";
-import { mockSuppliers } from "../../../lib/mock-data";
+// mock data removed — use DataContext suppliers or empty array
 import { useDataContext } from "../../Context/DataContext";
 
 export type GRNFormPayload = {
@@ -29,7 +29,7 @@ export function GRNForm({
 }: {
   onSubmit?: (p: GRNFormPayload) => void;
 }) {
-  const suppliers = mockSuppliers;
+  const suppliers = [] as { id: string; name: string; city?: string; address?: string; gstNumber?: string; currentBalance?: number }[];
   // read purchases from global data store when importing PO into GRN
   const [grnNumber, setGrnNumber] = useState("");
   const [grnDate, setGrnDate] = useState<string>(

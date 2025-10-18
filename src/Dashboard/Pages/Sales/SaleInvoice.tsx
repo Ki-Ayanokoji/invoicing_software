@@ -28,29 +28,19 @@ type Invoice = {
   status: string;
 };
 
-const sampleInvoices: Invoice[] = [
-  {
-    id: 1,
-    invoiceNumber: "INV-2025-001",
-    invoiceDate: new Date().toISOString(),
-    customerName: "Aamir Traders",
-    totalAmount: 12500,
-    status: "Paid",
-  },
-  {
-    id: 2,
-    invoiceNumber: "INV-2025-002",
-    invoiceDate: new Date().toISOString(),
-    customerName: "Bilal Enterprises",
-    totalAmount: 4200,
-    status: "Pending",
-  },
-];
 
 export default function SaleInvoicePage() {
-  const [invoices] = useState<Invoice[]>(sampleInvoices);
-  const { customers, inventory, quotations, setQuotations, setSales } =
+  // Use central sales store (DataContext). Recent invoices are derived from `sales`.
+  const { customers, inventory, quotations, setQuotations, setSales, sales } =
     useDataContext();
+  const invoices: Invoice[] = (sales || []).map((s) => ({
+    id: s.id,
+    invoiceNumber: String(s.id),
+    invoiceDate: s.date,
+    customerName: s.customer,
+    totalAmount: s.total,
+    status: s.status ?? "Pending",
+  }));
   const [open, setOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   type ImportPayload = Partial<SalesPayload> & {

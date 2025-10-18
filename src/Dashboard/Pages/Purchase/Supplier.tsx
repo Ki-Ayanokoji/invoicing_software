@@ -18,23 +18,11 @@ function formatDate(iso?: string) {
   return d.toLocaleString();
 }
 
-const mockSuppliers: Supplier[] = [
-  {
-    id: "s1",
-    supplierCode: "SUP-001",
-    name: "Aluminium Co",
-    city: "Lahore",
-    gstNumber: "GST-111",
-    phone: "0300123456",
-    createdAt: new Date().toISOString(),
-    openingBalance: 1000,
-    currentBalance: -2500,
-  },
-];
 
 export default function SuppliersPage() {
   const [q, setQ] = useState("");
-  const [data, setData] = useState<Supplier[]>(mockSuppliers);
+  // start with empty data; suppliers should come from a central store or API
+  const [data, setData] = useState<Supplier[]>([]);
   const [open, setOpen] = useState(false);
   const [edit, setEdit] = useState<Supplier | undefined>(undefined);
 
@@ -117,7 +105,14 @@ export default function SuppliersPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((s) => (
+                {filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} style={{ textAlign: "center", padding: 12 }}>
+                      No suppliers yet. Click "Add Supplier" to create one.
+                    </td>
+                  </tr>
+                ) : (
+                  filtered.map((s) => (
                   <tr key={s.id}>
                     <td style={{ fontFamily: "monospace" }}>
                       {s.supplierCode}
@@ -164,7 +159,8 @@ export default function SuppliersPage() {
                       </Button>
                     </td>
                   </tr>
-                ))}
+                  ))
+                )}
               </tbody>
             </table>
           </ScrollArea>
